@@ -1,44 +1,225 @@
 <!DOCTYPE html>
-<html>
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Basit Oda</title>
-    <style>
-        body { font-family: sans-serif; text-align: center; background: #f0f2f5; }
-        #oda { border: 2px solid #333; width: 300px; margin: 20px auto; padding: 20px; background: white; border-radius: 15px; }
-        .oyuncu { background: #e1ffc7; margin: 5px; padding: 10px; border-radius: 5px; }
-    </style>
-</head>
-<body>
-
-    <h1>Sesli Oda Taslağı</h1>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deveciler | Premium Software & UI Design</title>
     
-    <div id="oda">
-        <h3>İçeridekiler</h3>
-        <div id="liste">
-            <p>Henüz kimse yok...</p>
-        </div>
-    </div>
-
-    <input type="text" id="isimInput" placeholder="Adını yaz...">
-    <button onclick="katil()">Odaya Gir</button>
-
-    <script>
-        function katil() {
-            let isim = document.getElementById('isimInput').value;
-            if(isim) {
-                let liste = document.getElementById('liste');
-                // Eğer ilk kişi giriyorsa "henüz kimse yok" yazısını sil
-                if(liste.innerHTML.includes("Henüz")) liste.innerHTML = "";
-                
-                // Yeni bir oyuncu kutusu oluştur
-                liste.innerHTML += <div class="oyuncu">🟢 ${isim}</div>;
-                document.getElementById('isimInput').value = ""; // Kutuyu temizle
-            } else {
-                alert("Lütfen bir isim yaz!");
-            }
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Modern Fütüristik Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
-    </script>
+        
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: #0b0c10;
+            color: #ecf0f1;
+            overflow-x: hidden;
+        }
 
-</body>
-</html>
+        h1, h2, h3, .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        .cyber-card {
+            background: rgba(15, 17, 26, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .cyber-card:hover {
+            border-color: #00ffcc;
+            box-shadow: 0 10px 30px rgba(0, 255, 204, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .cyber-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+        }
+
+        .badge-neon-blue { background: rgba(0, 153, 255, 0.1); color: #0099ff; border: 1px solid #0099ff; }
+        .badge-neon-green { background: rgba(0, 255, 204, 0.1); color: #00ffcc; border: 1px solid #00ffcc; }
+        .badge-neon-pink { background: rgba(255, 74, 74, 0.1); color: #ff4a4a; border: 1px solid #ff4a4a; }
+
+        /* ==================== 1. INTRO & RESİMLİ GİRİŞ EKRANI ==================== */
+        #loader-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050608;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #canvas3d {
+            width: 100%;
+            height: 45vh;
+            z-index: 2;
+        }
+
+        .intro-gallery {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .intro-panel-img {
+            position: absolute;
+            width: 220px;
+            height: 140px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-size: cover;
+            background-position: center;
+            opacity: 0.25;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .img-pos1 { top: 12%; left: 8%; transform: rotate(-4deg); }
+        .img-pos2 { top: 18%; right: 10%; transform: rotate(5deg); }
+        .img-pos3 { bottom: 18%; left: 12%; transform: rotate(3deg); }
+        .img-pos4 { bottom: 12%; right: 8%; transform: rotate(-6deg); }
+
+        .modern-progress-box {
+            width: 280px;
+            text-align: center;
+            z-index: 3;
+            margin-top: 20px;
+        }
+
+        .modern-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .modern-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #00ffcc, #0099ff);
+        }
+
+        .modern-text {
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            color: rgba(255,255,255,0.4);
+            text-transform: uppercase;
+        }
+
+        /* ==================== 2. ANA ARAYÜZ (MODERN NAVBAR) ==================== */
+        #main-site {
+            width: 100%;
+            opacity: 0;
+            visibility: hidden;
+            padding-top: 120px;
+        }
+
+        nav {
+            width: 100%;
+            background: rgba(11, 12, 16, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 25px 50px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.6rem;
+            letter-spacing: 0.15em;
+            color: #ffffff;
+        }
+
+        .nav-logo span {
+            color: #00ffcc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid { grid-template-columns: 1fr; }
+            nav { padding: 20px; }
+        }
+
+        .profile-section {
+            text-align: center;
+        }
+
+        .avatar-glow {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00ffcc, #0099ff);
+            margin: 0 auto 25px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            color: #0b0c10;
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.3);
+        }
+
+        .info-list {
+            list-style: none;
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .info-list li {
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .info-list li span
