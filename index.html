@@ -222,4 +222,384 @@
             color: rgba(255,255,255,0.6);
         }
 
-        .info-list li span
+        .info-list li span:last-child {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .modern-skill-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            margin-top: 8px;
+            margin-bottom: 25px;
+        }
+
+        .modern-skill-bar {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #00ffcc, #0099ff);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+            margin-bottom: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .services-grid { grid-template-columns: 1fr; }
+        }
+
+        .service-icon-wrapper {
+            font-size: 1.8rem;
+            color: #00ffcc;
+            margin-bottom: 20px;
+        }
+
+        .cyber-card p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ==================== 3. HESAPLAMA VE FİYAT ÖLÇEKLENDİRME ==================== */
+        .calculator-layout {
+            display: grid;
+            grid-template-columns: 1.6fr 1.4fr;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        @media (max-width: 850px) {
+            .calculator-layout { grid-template-columns: 1fr; }
+        }
+
+        .premium-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            outline: none;
+            margin: 20px 0;
+        }
+
+        .premium-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #00ffcc;
+            box-shadow: 0 0 10px #00ffcc;
+            cursor: pointer;
+        }
+
+        .custom-check-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            cursor: pointer;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+
+        .custom-check-input {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 6px;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .custom-check-input:checked {
+            background: #00ffcc;
+            border-color: #00ffcc;
+        }
+
+        .custom-check-input:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 0px;
+            left: 4px;
+            font-size: 0.8rem;
+            color: #0b0c10;
+            font-weight: bold;
+        }
+
+        .price-display-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 50px 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .price-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 20px 0;
+            font-family: 'Space Grotesk', sans-serif;
+            background: linear-gradient(90deg, #fff, #00ffcc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-glow {
+            width: 100%;
+            background: #00ffcc;
+            color: #0b0c10;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            box-shadow: 0 10px 20px rgba(0, 255, 204, 0.15);
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 15px 30px rgba(0, 255, 204, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ==================== 4. İLETİŞİM SAYFASI (EN ALT) ==================== */
+        .footer-contact {
+            text-align: center;
+            padding: 80px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-phone {
+            font-size: 1.5rem;
+            color: #00ffcc;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 20px;
+            letter-spacing: 0.05em;
+            transition: opacity 0.3s;
+        }
+
+        /* ==================== 5. MODÜLER ONLİNE ASİSTAN PANALİ ==================== */
+        #assistant-trigger {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: #00ffcc;
+            color: #0b0c10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 255, 204, 0.4);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        #assistant-trigger:hover {
+            transform: scale(1.1);
+        }
+
+        #assistant-window {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 360px;
+            height: 500px;
+            background: #0f111a;
+            border: 1px solid rgba(0, 255, 204, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #assistant-window.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .asst-header {
+            background: rgba(255,255,255,0.03);
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .asst-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .msg {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .msg.system {
+            background: rgba(255,255,255,0.05);
+            color: #ecf0f1;
+            align-self: flex-start;
+        }
+
+        .msg.user {
+            background: #00ffcc;
+            color: #0b0c10;
+            font-weight: 600;
+            align-self: flex-end;
+        }
+
+        .wa-connect-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #25d366;
+            color: white;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-top: 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        .asst-footer {
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            gap: 10px;
+        }
+
+        .asst-input {
+            flex: 1;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 10px;
+            color: #fff;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .asst-input:focus {
+            border-color: #00ffcc;
+        }
+
+        .asst-send {
+            background: #00ffcc;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            color: #0b0c10;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader-container">
+        <div class="intro-gallery">
+            <div class="intro-panel-img img-pos1" style="background-image: url('https://picsum.photos/400/300?tech,cyber');"></div>
+            <div class="intro-panel-img img-pos2" style="background-image: url('https://picsum.photos/400/300?code,matrix');"></div>
+            <div class="intro-panel-img img-pos3" style="background-image: url('https://picsum.photos/400/300?hacker,terminal');"></div>
+            <div class="intro-panel-img img-pos4" style="background-image: url('https://picsum.photos/400/300?digital,neon');"></div>
+        </div>
+        <div id="canvas3d"></div> 
+        <div class="modern-progress-box">
+            <div class="modern-bar"><div class="modern-fill" id="fill"></div></div>
+            <div class="modern-text" id="percent">YÜKLENİYOR 0%</div>
+        </div>
+    </div>
+
+    <div id="main-site">
+        <nav>
+            <div class="nav-logo">DEVECİ<span>LER</span></div>
+        </nav>
+
+        <div class="container">
+            
+            <div class="main-grid">
+                <div class="cyber-card profile-section">
+                    <span class="cyber-badge badge-neon-pink">SEC-LEVEL // 01</span>
+                    <div class="avatar-glow"><i class="fa-solid fa-layer-group"></i></div>
+                    <h2 style="font-size: 1.8rem; margin-bottom: 5px;">BURAK DEVECİ</h2>
+                    <p style="font-size: 0.8rem; color: #00ffcc; letter-spacing: 0.1em; text-transform:uppercase;">Hybrid Designer & Coder</p>
+                    <ul class="info-list">
+                        <li><span>LOKASYON:</span> <span>TÜRKİYE / GLOBAL</span></li>
+                        <li><span>DENEYİM:</span> <span>20 YIL (SINCE 2006)</span></li>
+                        <li><span>ODAK NOKTASI:</span> <span>PREMIUM SOFTWARE / UI MATH</span></li>
+                        <li><span>CO-SIGN:</span> <span style="color:#ff4a4a;">DEVECİLER</span></li>
+                    </ul>
+                </div>
+
+                <div class="cyber-card">
+                    <h2 style="font-size: 2rem; margin-bottom: 20px; background: linear-gradient(90deg, #fff, rgba(255,255,255,0.6)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">İKİ AYRI DÜNYANIN HARMANI</h2>
+                    <p style="margin-bottom: 20px;">Tasarımı ve derinlemesine kod mimarisini iki farklı kutup olarak görmüyoruz. Deveciler mühendislik ekolü, karmaşık matematiksel algoritmaları ve üst düzey siber güvenlik katmanlarını sanatsal, akıcı bir kullanıcı deneyimine dönüştürmek üzerine kuruludur.</p>
+                    <div class="modern-skill-track"><div class="modern-skill-bar" style="width: 99%;"></div></div>
+                    <div class="modern-skill-track"><div class="modern-skill-bar" style="width: 95%; background: linear-gradient(90deg, #ff4a4a, #ff9900);"></div></div>
+                </div>
+            </div>
+
+            <div class="main-grid">
+                <div class="cyber-card" style="padding: 25px;">
+                    <span class="cyber-badge badge-neon-blue">PROJECT // VISUAL STREAM</span>
+                    <div style="position: relative; border-radius: 12px; overflow: hidden; border: 1px solid rgba(0, 255, 204, 0.2); background: #000; aspect-ratio: 16/9;">
+                        <video id="projectVideo" width="100%" height="100%" style="display: block; object-fit: cover;" controls autoplay loop muted playsinline>
+                            <source src="videoplayback.mp4" type="video/mp4">
+                            Tarayıcınız video oynatmayı desteklemiyor.
+                        </video>
+                    </div>
+                    <h3 style="margin-top: 15px; font-size: 1.1rem; color: #fff;">SİBER ALTYAPI DEMOSU</h3>
+                    <p style="font-size: 0.8rem; margin-top: 5px;">Geliştirilen sistemlerin dinamik çalışma algoritmaları ve arayüz akış simülasyonu.</p>
+                </div>
+
+                <div class="cyber-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <span class="cyber-badge badge-neon-green">AUDIO // CYBER BEATS</span>
+                        <h3 style="font-size: 1.4rem; margin-bottom: 10px;">PROJE AMBİYANSI</h3>
+                        <p style="margin-bottom: 20px;">Kodlama ve tasarım süreçlerine eşlik eden, odaklanmayı artıran fütüristik arka plan ritmi.</p>
+                    </div>
+                    
+                    <div style="background: rgba(2
